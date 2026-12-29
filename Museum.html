@@ -1,0 +1,65 @@
+<!DOCTYPE>
+
+<html>
+	<head>
+		<title>FBC | MUSEUM</title>
+		<meta name="description" content="Far Beacon Creative official site">
+		<meta name="keywords" content="далекий, далекий маяк, маяк, далекий маяк креатив, даймоник, diemonic, D!EMONIC, FBC, fbc, фбк, геймдев, gamedev, russian gamedev, русский геймдев, российский геймдев, разработка игр, Дмитрий Кашуба, Flappy Dawg, FlappyDawg, flappy dawg, flappydawg, инди, инди игры, инди-игры, инди-разработка">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="author" content="D!EMONIC | diemonic1@gmail.com">
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+		<!-- Favicon -->
+		<link rel="shortcut icon" href="images/favicon.ico">
+		<Script src="theme.js"></Script>
+        <link rel="stylesheet" href="message.css"/>
+		
+		<style>
+			body {
+				background-color: #000000;
+				overflow-y: hidden;
+			}
+			iframe {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100vw;
+				height: calc(100vh + 17px);
+				content: "";
+				background-image: url("images/loading.png");
+			}
+		</style>
+	</head>
+	<body>
+		<div class="Message">
+			<span class="MessageText" id="MessageText">FBC Museum</span> <span class="MessageReldatenav">2023</span>
+		</div>
+
+		<script>
+			if (!localStorage.getItem("language")) 
+            {
+				localStorage.setItem("language", "EN");
+			}
+
+			if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)) 
+            {
+				if (localStorage.getItem("language")) {
+					if (localStorage.getItem("language") == "RU")
+						window.location.href = "./mainRU";
+				}
+                window.location.href = "./main";
+            }
+
+			let text = document.getElementById("MessageText");
+			if (localStorage.getItem("language") == "EN")
+				text.innerHTML = "FBC Museum";
+			else
+				text.innerHTML = "музей FBC";
+
+		</script>
+		
+		<iframe id="myFrame" frameborder="0" src="https://itch.io/embed-upload/9714317?color=000000"><a href="https://diemonic.itch.io/museum">Play</a></iframe>
+	 
+	</body>
+</html>
